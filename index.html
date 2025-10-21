@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChasmiyaBanu GS — Portfolio</title>
+  <meta name="description" content="Portfolio of ChasmiyaBanu GS — Computer Science student, Java developer" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #1f2b4a 0%, #201b3a 50%, #3a2a5e 100%);
+      --card: rgba(255, 255, 255, 0.05);
+      --accent: #a0e9ff;
+      --accent2: #ffb6c1;
+      --muted: #cdd4e3;
+      --text: #f4f6fa;
+      --glass: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+      --maxw: 900px;
+      font-family: "Poppins", "Inter", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg-gradient);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 48px auto;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 18px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 15px rgba(160, 233, 255, 0.4);
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeIn 1.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--accent);
+      animation: textFade 1.2s ease forwards;
+    }
+
+    @keyframes textFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    p.lead {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+      .container { margin: 20px; }
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      animation: cardFade 1s ease both;
+    }
+
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--accent2);
+    }
+
+    ul.skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul.skill-list li {
+      background: var(--glass);
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .projects { display: flex; flex-direction: column; gap: 12px; }
+
+    .project {
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .project h4 { margin: 0 0 6px; color: var(--accent); }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+
+    footer {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cta {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #041b2d;
+      box-shadow: 0 0 10px rgba(255, 182, 193, 0.3);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .muted { color: var(--muted); }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="avatar">
+       <img src="https://i.postimg.cc/sDHBHrdY/chasmiyags.jpg" alt="Chasmiya profile photo">
+
+      </div>
+      <div>
+        <h1>I’m <strong>ChasmiyaBanu GS</strong></h1>
+        <p class="lead">Computer Science Engineering student • Building practical, user-friendly applications</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h3 class="section-title">About Me</h3>
+          <p>I’m passionate about software development, data structures and problem solving. I enjoy building clean, efficient applications and learning new technologies by doing small, focused projects.</p>
+
+          <h3 class="section-title" style="margin-top:16px">Skills</h3>
+          <ul class="skill-list">
+            <li>Java</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Data Structures</li>
+            <li>OS</li>
+          </ul>
+
+          <h3 class="section-title" style="margin-top:16px">Projects</h3>
+          <div class="projects">
+            <article class="project">
+              <h4>Aadhar Management System</h4>
+              <div class="meta">HTML • CSS • JavaScript</div>
+              <p class="muted">A web interface for interacting with Aadhar records and demonstrating client–server communication.</p>
+            </article>
+
+            <article class="project">
+              <h4>Image Blurring using Python</h4>
+              <div class="meta">Python • OpenCV • NumPy</div>
+              <p class="muted">An implementation showcasing image privacy techniques and blurring algorithms using OpenCV.</p>
+            </article>
+          </div>
+
+          <h3 class="section-title" style="margin-top:16px">Certifications</h3>
+          <ul class="skill-list" style="margin-top:8px">
+            <li>Infosys Springboard — Intro to Python</li>
+            <li>PrepInsta — DSA in C++</li>
+          </ul>
+
+          <footer>
+            <a class="btn btn-cta" href="mailto:chasmiyabanugs@gmail.com">Email Me</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/chasmiyabanu-gs-865806268" target="_blank">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/ChasmiyaBanu" target="_blank">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/chasmiya__banu?igsh=Nmk2NnVxM2ZuaGE4" target="_blank">Instagram</a>
+          </footer>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card contact-card">
+          <h3 class="section-title">Contact</h3>
+          <div class="contact-item"><strong>Email:</strong><span class="muted"> chasmiyabanugs@gmail.com</span></div>
+          <div class="contact-item"><strong>Phone:</strong><span class="muted"> +91 99803 54272</span></div>
+          <div class="contact-item"><strong>Location:</strong><span class="muted"> Tumkur District,Madhugiri road,Gerehallhi, Karnataka, India</span></div>
+
+          <h4 style="margin-top:12px">Looking for</h4>
+          <p class="muted">Entry-level roles & internships in software development where I can contribute, learn and grow.</p>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="card">
+          <h3 class="section-title">Quick Bio</h3>
+          <p class="muted">Motivated and enthusiastic Computer Science student with practical project experience and a strong foundation in programming, algorithms and software development principles.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
